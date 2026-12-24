@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Short, focused mental maths practice rounds.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mental Maths">
+  <title>Mental Maths</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="home-screen" id="home-screen">
+      <header class="app-header">
+        <h1>Mental Maths</h1>
+      </header>
+
+      <form class="round-setup">
+        <fieldset class="choice-section">
+          <legend>Topic</legend>
+          <div class="topic-grid">
+            <label class="choice-card topic-card">
+              <input type="radio" name="topic" value="addition" checked>
+              <span class="choice-icon" aria-hidden="true">＋</span>
+              <span>Addition</span>
+            </label>
+            <label class="choice-card topic-card">
+              <input type="radio" name="topic" value="subtraction">
+              <span class="choice-icon" aria-hidden="true">−</span>
+              <span>Subtraction</span>
+            </label>
+            <label class="choice-card topic-card">
+              <input type="radio" name="topic" value="multiplication">
+              <span class="choice-icon" aria-hidden="true">×</span>
+              <span>Multiplication</span>
+            </label>
+            <label class="choice-card topic-card">
+              <input type="radio" name="topic" value="division">
+              <span class="choice-icon" aria-hidden="true">÷</span>
+              <span>Division</span>
+            </label>
+            <label class="choice-card topic-card topic-card-wide">
+              <input type="radio" name="topic" value="percentages">
+              <span class="choice-icon choice-icon-small" aria-hidden="true">%</span>
+              <span>Percentages</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="choice-section">
+          <legend>Difficulty</legend>
+          <div class="option-row difficulty-options">
+            <label class="choice-card option-card">
+              <input type="radio" name="difficulty" value="easy" checked>
+              <span>Easy</span>
+            </label>
+            <label class="choice-card option-card">
+              <input type="radio" name="difficulty" value="medium">
+              <span>Medium</span>
+            </label>
+            <label class="choice-card option-card">
+              <input type="radio" name="difficulty" value="hard">
+              <span>Hard</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="choice-section duration-section">
+          <legend>Round length</legend>
+          <div class="option-row duration-options">
+            <label class="choice-card option-card duration-card">
+              <input type="radio" name="duration" value="60" checked>
+              <span class="duration-value">60 <small>sec</small></span>
+            </label>
+            <label class="choice-card option-card duration-card">
+              <input type="radio" name="duration" value="120">
+              <span class="duration-value">120 <small>sec</small></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <button class="home-button customise-button" id="customise-multiplication" type="button" hidden>Customise multiplication</button>
+        <button class="home-button customise-button" id="customise-percentages" type="button" hidden>Customise percentages</button>
+        <button class="start-button" id="start-round" type="button">Start round</button>
+      </form>
+    </section>
+
+    <section class="settings-screen" id="multiplication-settings" aria-labelledby="settings-heading" hidden>
+      <header class="settings-header">
+        <button class="home-button" id="settings-back" type="button">Back</button>
+        <h2 id="settings-heading">Multiplication</h2>
+      </header>
+
+      <div class="settings-toolbar">
+        <p>Tables · max multiplier</p>
+        <div class="settings-selection-actions">
+          <button class="text-button" id="select-all-tables" type="button">Select all</button>
+          <button class="text-button" id="deselect-all-tables" type="button">Deselect all</button>
+        </div>
+      </div>
+
+      <div class="table-settings-list" id="table-settings-list"></div>
+      <p class="settings-message" id="settings-message" aria-live="polite"></p>
+      <div class="settings-actions">
+        <button class="start-button" id="save-multiplication-settings" type="button">Save settings</button>
+        <button class="home-button" id="reset-multiplication-settings" type="button">Use difficulty defaults</button>
+      </div>
+    </section>
+
+    <section class="settings-screen" id="percentage-settings" aria-labelledby="percentage-settings-heading" hidden>
+      <header class="settings-header">
+        <button class="home-button" id="percentage-settings-back" type="button">Back</button>
+        <h2 id="percentage-settings-heading">Percentages</h2>
+      </header>
+
+      <div class="settings-toolbar">
+        <p>Percentages</p>
+        <div class="settings-selection-actions">
+          <button class="text-button" id="select-all-percentages" type="button">Select all</button>
+          <button class="text-button" id="deselect-all-percentages" type="button">Deselect all</button>
+        </div>
+      </div>
+      <div class="percentage-options-grid" id="percentage-options-list"></div>
+
+      <fieldset class="base-range-settings">
+        <legend>Number range</legend>
+        <div class="base-range-fields">
+          <label>
+            <span>Minimum</span>
+            <input id="percentage-min-base" type="number" min="1" max="10000" step="1" inputmode="numeric">
+          </label>
+          <label>
+            <span>Maximum</span>
+            <input id="percentage-max-base" type="number" min="1" max="10000" step="1" inputmode="numeric">
+          </label>
+        </div>
+      </fieldset>
+
+      <p class="settings-message" id="percentage-settings-message" aria-live="polite"></p>
+      <div class="settings-actions">
+        <button class="start-button" id="save-percentage-settings" type="button">Save settings</button>
+        <button class="home-button" id="reset-percentage-settings" type="button">Use difficulty defaults</button>
+      </div>
+    </section>
+
+    <section class="game-screen" id="game-screen" aria-labelledby="question-text" hidden>
+      <header class="game-topbar">
+        <button class="home-button" id="game-home" type="button">Home</button>
+        <div class="timer-area" aria-label="Time remaining">
+          <div class="timer-row">
+            <span class="timer-label">Time</span>
+            <strong class="timer-value" id="timer-value">1:00</strong>
+          </div>
+          <div class="timer-track" aria-hidden="true">
+            <span id="timer-progress"></span>
+          </div>
+        </div>
+      </header>
+
+      <p class="question-count" id="question-count">Question 1</p>
+      <h2 class="question-text" id="question-text"></h2>
+      <p class="feedback" id="answer-feedback" aria-live="polite"></p>
+      <div class="answer-entry">
+        <div class="answer-display is-empty" id="answer-display" role="status" aria-label="Your answer"></div>
+        <button class="decimal-key" id="decimal-key" type="button" data-key="." aria-label="Decimal point" hidden>.</button>
+      </div>
+
+      <div class="number-pad" aria-label="Number keypad">
+        <button class="number-key" type="button" data-key="1">1</button>
+        <button class="number-key" type="button" data-key="2">2</button>
+        <button class="number-key" type="button" data-key="3">3</button>
+        <button class="number-key" type="button" data-key="4">4</button>
+        <button class="number-key" type="button" data-key="5">5</button>
+        <button class="number-key" type="button" data-key="6">6</button>
+        <button class="number-key" type="button" data-key="7">7</button>
+        <button class="number-key" type="button" data-key="8">8</button>
+        <button class="number-key" type="button" data-key="9">9</button>
+        <button class="number-key clear-key" type="button" data-key="clear">Clear</button>
+        <button class="number-key" type="button" data-key="0">0</button>
+        <button class="number-key submit-key" id="submit-answer" type="button" disabled>Submit</button>
+      </div>
+    </section>
+
+    <section class="end-screen" id="end-screen" aria-labelledby="round-complete-heading" hidden>
+      <header class="results-header">
+        <h2 id="round-complete-heading">Round complete</h2>
+        <p class="round-summary" id="round-summary"></p>
+      </header>
+
+      <div class="results-grid" aria-label="Round results">
+        <div class="result-card">
+          <span>Correct</span>
+          <strong id="result-correct">0</strong>
+        </div>
+        <div class="result-card">
+          <span>Attempted</span>
+          <strong id="result-attempted">0</strong>
+        </div>
+        <div class="result-card">
+          <span>Accuracy</span>
+          <strong id="result-accuracy">0%</strong>
+        </div>
+        <div class="result-card">
+          <span>Avg. time</span>
+          <strong id="result-average-time">—</strong>
+        </div>
+      </div>
+
+      <section class="review-section" aria-labelledby="review-heading">
+        <h3 id="review-heading">Review</h3>
+        <p class="no-missed" id="no-missed" hidden>No missed questions.</p>
+        <ol class="missed-list" id="missed-list"></ol>
+      </section>
+
+      <div class="end-actions">
+        <button class="start-button" id="play-again" type="button">Play again</button>
+        <button class="home-button" id="end-home" type="button">Home</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
